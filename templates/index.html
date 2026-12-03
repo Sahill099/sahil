@@ -1,0 +1,60 @@
+{% extends 'base.html' %}{% from 'macros.html' import project_card %}
+{% block content %}
+{% set lines = [
+ ["git push origin main", ["tests passed: 12/12", "image built: portfolio:latest"]],
+ ["terraform apply", ["Apply complete! 4 resources added"]],
+ ["curl -I localhost:5000", ["HTTP/1.1 200 OK"]]] %}
+<div class="hero">
+ <div class="intro">
+  <h1>Hi, I'm {{ p.name.split()[0] }}. I'm learning to run software in the cloud.</h1>
+  <p class="lead">{{ p.tagline }}</p>
+  <div>
+   <a class="btn primary" href="{{ url_for('projects') }}">See my work</a>
+   <a class="btn" href="{{ url_for('contact') }}">Get in touch</a>
+  </div>
+  <p class="role">Currently exploring <span id="role" data-roles='{{ p.roles|tojson }}'></span><span class="cur"></span></p>
+ </div>
+ <aside class="profile" aria-label="Profile">
+  <div class="avatar" aria-hidden="true">{{ p.initials }}</div>
+  <h3>{{ p.name }}</h3>
+  <p class="muted">{{ p.title }}<br>{{ p.location }}</p>
+  <span class="status"><i></i>Open to internships</span>
+  <div class="stats">
+   {% for n, l in p.stats %}<div><b>{{ n }}</b><span>{{ l }}</span></div>{% endfor %}
+  </div>
+ </aside>
+</div>
+
+<div class="marquee" aria-label="Tools I work with"><div class="track">
+ {% for t in p.tools %}<span>{{ t }}</span>{% endfor %}
+ {% for t in p.tools %}<span aria-hidden="true">{{ t }}</span>{% endfor %}
+</div></div>
+
+<section class="split">
+ <div>
+  <h2>How I like to ship</h2>
+  <ul class="points">
+   <li><b>Automate the repeat work</b>Anything I do twice becomes a script or a pipeline.</li>
+   <li><b>Package it in a container</b>The app runs the same on my laptop and on a server.</li>
+   <li><b>Watch it after it ships</b>Health checks and dashboards tell me when something breaks.</li>
+  </ul>
+ </div>
+ <div class="term" id="term" data-lines='{{ lines|tojson }}'>
+  <div class="tb"><i></i><i></i><i></i><span>deploy.sh (demo)</span></div>
+  <pre><code></code></pre>
+ </div>
+</section>
+
+<section>
+ <h2>Recent projects</h2>
+ <div class="grid">{% for x in p.projects[:3] %}{{ project_card(x) }}{% endfor %}</div>
+ <p style="margin-top:18px"><a href="{{ url_for('projects') }}">View all projects</a></p>
+</section>
+
+{% if p.testimonials %}<section>
+ <h2>Kind words</h2>
+ <div class="grid">
+  {% for q, who in p.testimonials %}<blockquote>{{ q }}<cite>{{ who }}</cite></blockquote>{% endfor %}
+ </div>
+</section>{% endif %}
+{% endblock %}

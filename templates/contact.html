@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block title %}Contact{% endblock %}
+{% block content %}
+<h1>Let's talk</h1>
+<p class="muted" style="margin:16px 0 28px">Tell me about your project or opportunity. I reply within two days.</p>
+<div class="contact-grid">
+ <form method="post">
+  <label>Your name<input name="name" required autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Message<textarea name="message" rows="6" required></textarea></label>
+  <button class="btn primary" type="submit">Send message</button>
+ </form>
+ <div class="card">
+  <h3>Prefer to write directly?</h3>
+  <p><a href="mailto:{{ p.email }}">{{ p.email }}</a>
+   <button class="icon-btn copy" type="button" data-copy="{{ p.email }}">Copy</button></p>
+  <p>{{ p.location }}</p>
+  {% for n, u in p.links %}<a class="tag" href="{{ u }}" rel="noopener">{{ n }}</a>{% endfor %}
+ </div>
+</div>
+{% endblock %}

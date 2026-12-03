@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block title %}About{% endblock %}
+{% block content %}
+<h1>About me</h1>
+<section style="margin-top:32px;max-width:62ch">
+ {% for para in p.bio %}<p style="margin-bottom:16px">{{ para }}</p>{% endfor %}
+ <a class="btn primary" href="mailto:{{ p.email }}">Email me</a>
+</section>
+<section>
+ <h2>Skills</h2>
+ <div style="max-width:620px">
+ {% for name, pct in p.skills %}
+  <div class="skill"><div class="top"><span>{{ name }}</span><span>{{ pct }}%</span></div>
+  <div class="bar" role="img" aria-label="{{ name }} {{ pct }} percent"><i style="width:{{ pct }}%"></i></div></div>
+ {% endfor %}
+ </div>
+</section>
+<section>
+ <h2>Learning roadmap</h2>
+ <ul class="road">
+  {% for status, item in p.roadmap %}<li><span class="chip {% if status == 'In progress' %}go{% endif %}">{{ status }}</span>{{ item }}</li>{% endfor %}
+ </ul>
+</section>
+<section>
+ <h2>Education &amp; learning</h2>
+ <div class="timeline">
+  {% for when, role, org, text in p.experience %}
+  <article><small>{{ when }}</small><h3>{{ role }}, {{ org }}</h3><p class="muted">{{ text }}</p></article>
+  {% endfor %}
+ </div>
+</section>
+{% endblock %}

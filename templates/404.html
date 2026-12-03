@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Page not found{% endblock %}
+{% block content %}
+<h1>That page doesn't exist</h1>
+<p class="muted" style="margin:16px 0 24px">The link may be broken or the page may have moved.</p>
+<a class="btn primary" href="{{ url_for('home') }}">Back to home</a>
+{% endblock %}

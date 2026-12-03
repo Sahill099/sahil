@@ -1,0 +1,6 @@
+{% macro project_card(x) %}
+<div class="card" data-kind="{{ x.kind }}">
+ <h3>{{ x.title }}</h3>
+ <p>{{ x.desc }}</p>
+ {% for t in x.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+</div>{% endmacro %}
